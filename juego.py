@@ -3,12 +3,11 @@ import random
 num = random.randint(1, 100)
 
 print("¡Bienvenido al juego de adivinar el número!")
-print("Quieres jugar en modo:")
-print("1. Fácil")
-print("2. Medio")
-print("3. Difícil")
+print("1. Fácil (10 intentos)")
+print("2. Medio (5 intentos)")
+print("3. Difícil (3 intentos)")
 
-modo = input("Escoge tu modo (1, 2 o 3): ")
+modo = input("Escoge tu modo: ")
 
 if modo == "1":
     intentos = 10
@@ -18,12 +17,14 @@ else:
     intentos = 3
 
 for i in range(intentos):
-    intento = int(input(f"Intento {i+1}/{intentos} - Escribe un número: "))
+    intento = int(input(f"Intento {i+1}/{intentos}: "))
 
     if intento == num:
-        print("¡Felicidades! Has adivinado el número.")
+        print("🎉 ¡Ganaste!")
         break
+    elif intento < num:
+        print("El número es mayor")
     else:
-        print("¡Inténtalo de nuevo!")
-
-print(f"El número era: {num}")
+        print("El número es menor")
+else:
+    print(f" Se acabaron los intentos. El número era {num}")
